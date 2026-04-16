@@ -1,56 +1,84 @@
 import { StyleSheet, View, Text } from 'react-native';
 
-//The bubbles that appear on the left or the right for the messages.
-export default function MessageBubble({direction, text}) {
+export default function MessageBubble({ direction, text }) {
 
-    //These spacers make the message bubble stay to the left or the right, depending on who is speaking, even if the message is multiple lines.
-    var leftSpacer = direction === 'left' ? null : <View style={{width: 70}}/>;
-    var rightSpacer = direction === 'left' ? <View style={{width: 70}}/> : null;
+  const leftSpacer = direction === 'left' ? null : <View style={{ width: 70 }} />;
+  const rightSpacer = direction === 'left' ? <View style={{ width: 70 }} /> : null;
 
-    var bubbleStyles = direction === 'left' ? [styles.messageBubble, styles.messageBubbleLeft] : [styles.messageBubble, styles.messageBubbleRight];
+  const bubbleStyle = direction === 'left'
+    ? [styles.messageBubble, styles.bubbleLeft]
+    : [styles.messageBubble, styles.bubbleRight];
 
-    var bubbleTextStyle = direction === 'left' ? styles.messageBubbleTextLeft : styles.messageBubbleTextRight;
+  const textStyle = direction === 'left'
+    ? styles.textLeft
+    : styles.textRight;
 
-    return (
-        <View style={{justifyContent: 'space-between', flexDirection: 'row'}}>
-            {leftSpacer}
-            <View style={bubbleStyles}>
-              <Text style={bubbleTextStyle}>
-                {text}
-              </Text>
-            </View>
-            {rightSpacer}
-          </View>
-      );
-  }
+  const label = direction === 'left' ? 'Petal & Polish' : 'You';
+  const labelStyle = direction === 'left' ? styles.labelLeft : styles.labelRight;
 
-  const styles = StyleSheet.create({
-//MessageBubble
+  return (
+    <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}>
+      {leftSpacer}
+      <View style={styles.bubbleWrapper}>
+        <Text style={labelStyle}>{label}</Text>
+        <View style={bubbleStyle}>
+          <Text style={textStyle}>{text}</Text>
+        </View>
+      </View>
+      {rightSpacer}
+    </View>
+  );
+}
 
+const BLUSH = '#f2d6d0';
+const GOLD = '#c9a96e';
+const CREAM = '#fdf6f0';
+const DARK = '#3a2a2a';
+
+const styles = StyleSheet.create({
+  bubbleWrapper: {
+    flex: 1,
+    marginHorizontal: 10,
+  },
+  labelLeft: {
+    fontSize: 10,
+    color: '#c9a96e',
+    marginBottom: 3,
+    letterSpacing: 0.5,
+    marginLeft: 2,
+  },
+  labelRight: {
+    fontSize: 10,
+    color: '#aaa',
+    marginBottom: 3,
+    letterSpacing: 0.5,
+    textAlign: 'right',
+    marginRight: 2,
+  },
   messageBubble: {
-      borderRadius: 5,
-      marginTop: 8,
-      marginRight: 10,
-      marginLeft: 10,
-      paddingHorizontal: 10,
-      paddingVertical: 5,
-      flexDirection:'row',
-      flex: 1
+    borderRadius: 16,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    flex: 1,
   },
-
-  messageBubbleLeft: {
-    backgroundColor: '#d5d8d4',
+  bubbleLeft: {
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: BLUSH,
+    borderTopLeftRadius: 4,
   },
-
-  messageBubbleTextLeft: {
-    color: 'black'
+  bubbleRight: {
+    backgroundColor: GOLD,
+    borderTopRightRadius: 4,
   },
-
-  messageBubbleRight: {
-    backgroundColor: '#66db30'
+  textLeft: {
+    color: DARK,
+    fontSize: 14,
+    lineHeight: 20,
   },
-
-  messageBubbleTextRight: {
-    color: 'white'
-  },    
-  })
+  textRight: {
+    color: '#fff',
+    fontSize: 14,
+    lineHeight: 20,
+  },
+});

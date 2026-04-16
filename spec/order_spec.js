@@ -6,16 +6,18 @@ describe("Tests all stages of an order", function () {
     });
     it("test hello", function () {
         const aResults = handleInput("hello");
-        expect(aResults[0]).toBe("Welcome to Rich's Acton Rapid Test.");
+        expect(aResults[0]).toBe("Welcome to Petal & Polish 💅");
     });
     it("test yes", function () {
         handleInput("hello");
+        handleInput("Gel Manicure");
         const aResults = handleInput("yes");
-        expect(aResults[0]).toBe("Your rapid test is reserved");
+        expect(aResults[0]).toBe("Lovely! We'll have a cuticle oil ready for you at checkout. 🌿");
     });
     it("test no", function () {
         handleInput("hello");
+        handleInput("Pedicure");
         const aResults = handleInput("no");
-        expect(aResults[0]).toBe("Thanks for trying our reservation system");
+        expect(aResults[0]).toBe("No problem at all!");
     });
 });
